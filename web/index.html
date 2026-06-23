@@ -1,0 +1,1596 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Delicious Bites | Premium Online Food Ordering</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #080B11;
+            --surface-color: rgba(17, 24, 39, 0.65);
+            --surface-border: rgba(255, 255, 255, 0.08);
+            --surface-hover: rgba(255, 255, 255, 0.12);
+            --primary: #6366f1;
+            --primary-glow: rgba(99, 102, 241, 0.4);
+            --secondary: #06b6d4;
+            --secondary-glow: rgba(6, 182, 212, 0.4);
+            --veg-color: #10b981;
+            --nonveg-color: #ef4444;
+            --text-main: #f3f4f6;
+            --text-muted: #9ca3af;
+            --card-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            scrollbar-width: thin;
+            scrollbar-color: rgba(255,255,255,0.1) transparent;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background-image: 
+                radial-gradient(circle at 10% 20%, rgba(99, 102, 241, 0.15) 0%, transparent 40%),
+                radial-gradient(circle at 90% 80%, rgba(6, 182, 212, 0.12) 0%, transparent 40%);
+            background-attachment: fixed;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4, .brand-font {
+            font-family: 'Outfit', sans-serif;
+            font-weight: 700;
+        }
+
+        /* Glassmorphism utility class */
+        .glass-card {
+            background: var(--surface-color);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid var(--surface-border);
+            border-radius: 20px;
+            box-shadow: var(--card-shadow);
+        }
+
+        /* Transitions */
+        .page-section {
+            display: none;
+            width: 100%;
+            max-width: 1200px;
+            padding: 20px;
+            animation: fadeIn 0.5s ease forwards;
+        }
+
+        .page-section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(15px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Authentication Page CSS */
+        .auth-container {
+            width: 100%;
+            max-width: 440px;
+            padding: 40px 30px;
+            text-align: center;
+            margin: auto;
+        }
+
+        .logo-area {
+            margin-bottom: 30px;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo-icon {
+            font-size: 2rem;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .brand-name {
+            font-size: 1.8rem;
+            letter-spacing: 0.5px;
+            background: linear-gradient(to right, #ffffff, #9ca3af);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .auth-tab-buttons {
+            display: flex;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 12px;
+            padding: 4px;
+            margin-bottom: 25px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .auth-tab-btn {
+            flex: 1;
+            padding: 10px;
+            border: none;
+            background: transparent;
+            color: var(--text-muted);
+            font-weight: 600;
+            border-radius: 9px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .auth-tab-btn.active {
+            background: var(--primary);
+            color: #ffffff;
+            box-shadow: 0 4px 15px var(--primary-glow);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+            text-align: left;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+
+        .input-wrapper {
+            position: relative;
+        }
+
+        .input-field {
+            width: 100%;
+            padding: 14px 16px;
+            background: rgba(0, 0, 0, 0.25);
+            border: 1px solid var(--surface-border);
+            border-radius: 12px;
+            color: var(--text-main);
+            font-size: 0.95rem;
+            outline: none;
+            transition: all 0.3s;
+        }
+
+        .input-field:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 10px rgba(99, 102, 241, 0.2);
+            background: rgba(0, 0, 0, 0.35);
+        }
+
+        .btn-submit {
+            width: 100%;
+            padding: 14px;
+            border: none;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: #ffffff;
+            font-size: 1rem;
+            font-weight: 700;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-top: 10px;
+            box-shadow: 0 4px 20px rgba(99, 102, 241, 0.3);
+        }
+
+        .btn-submit:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 25px rgba(99, 102, 241, 0.45);
+        }
+
+        .auth-message {
+            margin-top: 15px;
+            font-size: 0.9rem;
+            color: var(--veg-color);
+            min-height: 20px;
+        }
+
+        .auth-message.error {
+            color: var(--nonveg-color);
+        }
+
+        /* Dashboard CSS */
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: 240px 1fr;
+            gap: 25px;
+            width: 100%;
+            max-width: 1300px;
+            min-height: 85vh;
+            margin: 20px;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            display: flex;
+            flex-direction: column;
+            padding: 30px 20px;
+        }
+
+        .profile-section {
+            padding-bottom: 25px;
+            border-bottom: 1px solid var(--surface-border);
+            margin-bottom: 25px;
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .profile-name {
+            font-size: 1.1rem;
+            color: #fff;
+        }
+
+        .profile-phone {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+        }
+
+        .nav-menu {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            flex-grow: 1;
+        }
+
+        .nav-item {
+            padding: 12px 16px;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s;
+            color: var(--text-muted);
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .nav-item:hover, .nav-item.active {
+            background: rgba(255, 255, 255, 0.05);
+            color: #fff;
+        }
+
+        .nav-item.active {
+            background: var(--primary);
+            color: #fff;
+            box-shadow: 0 4px 15px var(--primary-glow);
+        }
+
+        .logout-btn {
+            margin-top: 30px;
+            padding: 12px;
+            border: 1px solid rgba(239, 68, 68, 0.2);
+            color: var(--nonveg-color);
+            background: rgba(239, 68, 68, 0.05);
+            border-radius: 12px;
+            cursor: pointer;
+            text-align: center;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .logout-btn:hover {
+            background: var(--nonveg-color);
+            color: #fff;
+            box-shadow: 0 4px 15px rgba(239, 68, 68, 0.3);
+        }
+
+        /* Content Pane */
+        .content-pane {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .header-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 30px;
+        }
+
+        .header-title h2 {
+            font-size: 1.6rem;
+            background: linear-gradient(to right, #ffffff, #9ca3af);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .cart-trigger {
+            position: relative;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--surface-border);
+            padding: 10px 18px;
+            border-radius: 12px;
+            cursor: pointer;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.3s;
+        }
+
+        .cart-trigger:hover {
+            background: var(--surface-hover);
+            transform: translateY(-1px);
+        }
+
+        .cart-badge {
+            background: var(--secondary);
+            color: #000;
+            font-size: 0.75rem;
+            font-weight: 800;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 0 10px var(--secondary-glow);
+        }
+
+        /* Viewable Content Cards */
+        .sub-view {
+            display: none;
+            animation: fadeIn 0.4s ease forwards;
+        }
+
+        .sub-view.active {
+            display: block;
+        }
+
+        /* Menu View Styles */
+        .filter-bar {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .filter-btn {
+            padding: 8px 16px;
+            background: rgba(255,255,255,0.05);
+            border: 1px solid var(--surface-border);
+            color: var(--text-muted);
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: 600;
+            font-size: 0.85rem;
+        }
+
+        .filter-btn.active, .filter-btn:hover {
+            background: #fff;
+            color: #000;
+            border-color: #fff;
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+            gap: 20px;
+        }
+
+        .menu-card {
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s;
+        }
+
+        .menu-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+        }
+
+        .menu-card.veg::before {
+            background: var(--veg-color);
+        }
+
+        .menu-card.nonveg::before {
+            background: var(--nonveg-color);
+        }
+
+        .menu-card:hover {
+            transform: translateY(-5px);
+            background: var(--surface-hover);
+            border-color: rgba(255, 255, 255, 0.15);
+        }
+
+        .card-tag {
+            align-self: flex-start;
+            font-size: 0.75rem;
+            font-weight: 700;
+            padding: 4px 8px;
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .veg .card-tag {
+            background: rgba(16, 185, 129, 0.1);
+            color: var(--veg-color);
+        }
+
+        .nonveg .card-tag {
+            background: rgba(239, 68, 68, 0.1);
+            color: var(--nonveg-color);
+        }
+
+        .card-title {
+            font-size: 1.15rem;
+            color: #fff;
+        }
+
+        .card-price {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--secondary);
+        }
+
+        .card-btn {
+            width: 100%;
+            padding: 10px;
+            background: rgba(255,255,255,0.06);
+            border: 1px solid var(--surface-border);
+            color: #fff;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: 600;
+            margin-top: auto;
+        }
+
+        .card-btn:hover {
+            background: var(--primary);
+            border-color: var(--primary);
+            box-shadow: 0 4px 15px var(--primary-glow);
+        }
+
+        /* Cart View Styles */
+        .cart-wrapper {
+            display: grid;
+            grid-template-columns: 1fr 340px;
+            gap: 25px;
+        }
+
+        .cart-list {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .cart-card {
+            padding: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: all 0.3s;
+        }
+
+        .cart-item-info {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .cart-item-name {
+            font-size: 1.1rem;
+            font-weight: 600;
+        }
+
+        .cart-item-cat {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+        }
+
+        .cart-item-price {
+            font-size: 0.95rem;
+            color: var(--secondary);
+            font-weight: 600;
+        }
+
+        .cart-controls {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .qty-btn {
+            width: 32px;
+            height: 32px;
+            border-radius: 8px;
+            border: 1px solid var(--surface-border);
+            background: rgba(255,255,255,0.05);
+            color: #fff;
+            font-size: 1.1rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+        }
+
+        .qty-btn:hover {
+            background: rgba(255,255,255,0.15);
+        }
+
+        .qty-val {
+            font-size: 1rem;
+            font-weight: 700;
+            min-width: 20px;
+            text-align: center;
+        }
+
+        .cart-item-subtotal {
+            font-size: 1.1rem;
+            font-weight: 700;
+            min-width: 80px;
+            text-align: right;
+        }
+
+        .cart-summary {
+            padding: 25px;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            height: fit-content;
+        }
+
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.95rem;
+            color: var(--text-muted);
+        }
+
+        .summary-row.total {
+            font-size: 1.25rem;
+            color: #fff;
+            font-weight: 700;
+            border-top: 1px solid var(--surface-border);
+            padding-top: 15px;
+        }
+
+        /* Checkout Styles */
+        .checkout-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+        }
+
+        .pay-method-toggle {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .pay-tab {
+            flex: 1;
+            padding: 16px;
+            border-radius: 12px;
+            background: rgba(255,255,255,0.04);
+            border: 1px solid var(--surface-border);
+            text-align: center;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .pay-tab.active {
+            background: rgba(99, 102, 241, 0.1);
+            border-color: var(--primary);
+            color: #fff;
+            box-shadow: inset 0 0 10px rgba(99, 102, 241, 0.15);
+        }
+
+        /* Payment Card Mockup */
+        .credit-card-mockup {
+            width: 100%;
+            height: 180px;
+            background: linear-gradient(135deg, #1e1b4b, #311042);
+            border-radius: 16px;
+            padding: 25px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+            border: 1px solid rgba(255,255,255,0.1);
+            position: relative;
+            overflow: hidden;
+            margin-bottom: 20px;
+        }
+
+        .credit-card-mockup::before {
+            content: '';
+            position: absolute;
+            width: 200px;
+            height: 200px;
+            background: radial-gradient(circle, rgba(6, 182, 212, 0.15) 0%, transparent 70%);
+            top: -50px;
+            right: -50px;
+        }
+
+        .card-chip {
+            width: 38px;
+            height: 28px;
+            background: linear-gradient(135deg, #eab308, #ca8a04);
+            border-radius: 6px;
+        }
+
+        .card-num-disp {
+            font-family: monospace;
+            font-size: 1.25rem;
+            letter-spacing: 2px;
+            color: #fff;
+        }
+
+        .card-meta-disp {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+        }
+
+        .card-holder-name {
+            color: #fff;
+            font-weight: 500;
+        }
+
+        /* Order Tracker / History */
+        .orders-container {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .order-card {
+            padding: 25px;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .order-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .order-title {
+            font-size: 1.2rem;
+            color: #fff;
+        }
+
+        .order-badge {
+            padding: 6px 12px;
+            border-radius: 30px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .badge-placed { background: rgba(99, 102, 241, 0.15); color: var(--primary); }
+        .badge-preparing { background: rgba(234, 179, 8, 0.15); color: #eab308; }
+        .badge-delivery { background: rgba(6, 182, 212, 0.15); color: var(--secondary); }
+        .badge-delivered { background: rgba(16, 185, 129, 0.15); color: var(--veg-color); }
+
+        /* Progress Steps */
+        .tracker-steps {
+            display: flex;
+            justify-content: space-between;
+            position: relative;
+            margin: 20px 0;
+        }
+
+        .tracker-steps::before {
+            content: '';
+            position: absolute;
+            top: 15px;
+            left: 5%;
+            right: 5%;
+            height: 3px;
+            background: rgba(255,255,255,0.06);
+            z-index: 1;
+        }
+
+        .tracker-progress-line {
+            position: absolute;
+            top: 15px;
+            left: 5%;
+            height: 3px;
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            z-index: 2;
+            transition: width 0.5s ease;
+        }
+
+        .step-node {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+            z-index: 3;
+            width: 60px;
+        }
+
+        .step-circle {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: var(--bg-color);
+            border: 2px solid var(--surface-border);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            transition: all 0.3s;
+        }
+
+        .step-node.active .step-circle {
+            border-color: var(--primary);
+            color: var(--primary);
+            box-shadow: 0 0 15px var(--primary-glow);
+        }
+
+        .step-node.completed .step-circle {
+            background: var(--primary);
+            border-color: var(--primary);
+            color: #fff;
+        }
+
+        .step-label {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            font-weight: 500;
+            text-align: center;
+        }
+
+        .step-node.active .step-label {
+            color: #fff;
+            font-weight: 600;
+        }
+
+        /* Digital Receipt */
+        .bill-paper {
+            background: #fff;
+            color: #111827;
+            padding: 30px;
+            border-radius: 12px;
+            font-family: monospace;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.6);
+            max-width: 420px;
+            margin: auto;
+        }
+
+        .bill-paper * {
+            font-family: monospace !important;
+        }
+
+        .bill-title {
+            text-align: center;
+            font-weight: 800;
+            font-size: 1.3rem;
+            margin-bottom: 20px;
+            border-bottom: 2px dashed #000;
+            padding-bottom: 10px;
+        }
+
+        .bill-row {
+            display: flex;
+            justify-content: space-between;
+            margin: 5px 0;
+        }
+
+        .bill-divider {
+            border-top: 1px dashed #000;
+            margin: 10px 0;
+        }
+
+        .bill-footer {
+            text-align: center;
+            margin-top: 25px;
+            font-weight: 700;
+        }
+
+        .toast {
+            position: fixed;
+            bottom: 25px;
+            right: 25px;
+            padding: 15px 25px;
+            border-radius: 12px;
+            background: rgba(17, 24, 39, 0.9);
+            border: 1px solid var(--surface-border);
+            color: #fff;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+            z-index: 1000;
+            display: none;
+            animation: slideUp 0.3s ease forwards;
+        }
+
+        @keyframes slideUp {
+            from { transform: translateY(100%); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 1. Authentication Screen -->
+    <div id="auth-section" class="page-section active">
+        <div class="auth-container glass-card">
+            <div class="logo-area">
+                <span class="logo-icon">🍔</span>
+                <span class="brand-name brand-font">Delicious Bites</span>
+            </div>
+
+            <div class="auth-tab-buttons">
+                <button type="button" class="auth-tab-btn active" onclick="switchAuthTab('login')">LOGIN</button>
+                <button type="button" class="auth-tab-btn" onclick="switchAuthTab('register')">REGISTER</button>
+            </div>
+
+            <!-- Login Form -->
+            <form id="login-form" onsubmit="submitLogin(event)">
+                <div class="form-group">
+                    <label>Username</label>
+                    <input type="text" id="login-username" class="input-field" placeholder="Enter username" required>
+                </div>
+                <div class="form-group">
+                    <label>Password</label>
+                    <input type="password" id="login-password" class="input-field" placeholder="Enter password" required>
+                </div>
+                <button type="submit" class="btn-submit">Sign In</button>
+            </form>
+
+            <!-- Register Form -->
+            <form id="register-form" onsubmit="submitRegister(event)" style="display: none;">
+                <div class="form-group">
+                    <label>Full Name</label>
+                    <input type="text" id="reg-name" class="input-field" placeholder="Enter full name" required>
+                </div>
+                <div class="form-group">
+                    <label>Phone Number</label>
+                    <input type="tel" id="reg-phone" class="input-field" placeholder="Enter mobile number" required>
+                </div>
+                <div class="form-group">
+                    <label>Username</label>
+                    <input type="text" id="reg-username" class="input-field" placeholder="Choose username" required>
+                </div>
+                <div class="form-group">
+                    <label>Password</label>
+                    <input type="password" id="reg-password" class="input-field" placeholder="Choose password (min 4 chars)" required minlength="4">
+                </div>
+                <button type="submit" class="btn-submit">Create Account</button>
+            </form>
+
+            <div id="auth-msg" class="auth-message"></div>
+        </div>
+    </div>
+
+    <!-- 2. Dashboard Screen -->
+    <div id="dashboard-section" class="page-section">
+        <div class="dashboard-grid">
+            <!-- Sidebar -->
+            <aside class="sidebar glass-card">
+                <div class="profile-section">
+                    <h3 id="sidebar-user-name" class="profile-name">Guest Customer</h3>
+                    <span id="sidebar-user-phone" class="profile-phone">+1 000 000 0000</span>
+                </div>
+                <ul class="nav-menu">
+                    <li class="nav-item active" onclick="switchSubView('menu-view', this)">
+                        <span>🍽️</span> Food Menu
+                    </li>
+                    <li class="nav-item" onclick="switchSubView('cart-view', this)">
+                        <span>🛒</span> View Cart
+                    </li>
+                    <li class="nav-item" onclick="switchSubView('history-view', this)">
+                        <span>📜</span> Order History
+                    </li>
+                </ul>
+                <button class="logout-btn" onclick="logout()">Sign Out</button>
+            </aside>
+
+            <!-- Content Area -->
+            <div class="content-pane">
+                <header class="header-bar glass-card">
+                    <div class="header-title">
+                        <h2 id="view-title">Food Menu</h2>
+                    </div>
+                    <div class="cart-trigger" onclick="switchSubView('cart-view', document.querySelectorAll('.nav-item')[1])">
+                        <span>Shopping Cart</span>
+                        <div id="cart-count-badge" class="cart-badge">0</div>
+                    </div>
+                </header>
+
+                <!-- Sub View: Food Menu -->
+                <div id="menu-view" class="sub-view active">
+                    <div class="filter-bar">
+                        <button class="filter-btn active" onclick="filterMenu('all', this)">All Items</button>
+                        <button class="filter-btn" onclick="filterMenu('veg', this)">🟢 Veg Only</button>
+                        <button class="filter-btn" onclick="filterMenu('nonveg', this)">🔴 Non-Veg</button>
+                    </div>
+                    <div id="menu-container" class="menu-grid">
+                        <!-- Filled by JS -->
+                    </div>
+                </div>
+
+                <!-- Sub View: Cart -->
+                <div id="cart-view" class="sub-view">
+                    <div class="cart-wrapper">
+                        <div id="cart-items-container" class="cart-list">
+                            <!-- Filled by JS -->
+                        </div>
+                        <div class="cart-summary glass-card">
+                            <h3>Summary</h3>
+                            <div class="bill-divider" style="border-color: var(--surface-border);"></div>
+                            <div class="summary-row">
+                                <span>Subtotal</span>
+                                <span id="summary-subtotal">₹0.00</span>
+                            </div>
+                            <div class="summary-row">
+                                <span>Delivery Fee</span>
+                                <span style="color: var(--veg-color); font-weight: bold;">FREE</span>
+                            </div>
+                            <div class="summary-row total">
+                                <span>Total Price</span>
+                                <span id="summary-total">₹0.00</span>
+                            </div>
+                            <button class="btn-submit" onclick="goToCheckout()">Proceed to Checkout</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Sub View: Checkout -->
+                <div id="checkout-view" class="sub-view">
+                    <div class="checkout-grid">
+                        <div class="payment-form glass-card" style="padding: 25px;">
+                            <h3>Choose Payment</h3>
+                            <div class="pay-method-toggle">
+                                <div id="tab-upi" class="pay-tab active" onclick="setPayMethod('UPI')">UPI</div>
+                                <div id="tab-card" class="pay-tab" onclick="setPayMethod('Card')">Card</div>
+                            </div>
+
+                            <form id="checkout-form" onsubmit="submitOrder(event)">
+                                <!-- UPI Details -->
+                                <div id="upi-details" class="form-group">
+                                    <label>UPI ID</label>
+                                    <input type="text" id="upi-id" class="input-field" placeholder="e.g. john@okaxis" required>
+                                </div>
+
+                                <!-- Card Details -->
+                                <div id="card-details" style="display: none;">
+                                    <div class="credit-card-mockup">
+                                        <div class="card-chip"></div>
+                                        <div id="cc-mock-number" class="card-num-disp">•••• •••• •••• ••••</div>
+                                        <div class="card-meta-disp">
+                                            <div>
+                                                <div style="font-size: 0.6rem;">Card Holder</div>
+                                                <div id="cc-mock-holder" class="card-holder-name">John Doe</div>
+                                            </div>
+                                            <div>
+                                                <div style="font-size: 0.6rem;">Expires</div>
+                                                <div id="cc-mock-expiry" class="card-holder-name">MM/YY</div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="form-group">
+                                        <label>Card Number</label>
+                                        <input type="text" id="card-number" class="input-field" placeholder="16 Digit Number" maxlength="16" oninput="updateCCMock()">
+                                    </div>
+                                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
+                                        <div class="form-group">
+                                            <label>Expiry Date</label>
+                                            <input type="text" id="card-expiry" class="input-field" placeholder="MM/YY" maxlength="5" oninput="updateCCMock()">
+                                        </div>
+                                        <div class="form-group">
+                                            <label>CVV</label>
+                                            <input type="password" id="card-cvv" class="input-field" placeholder="***" maxlength="3">
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <button type="submit" class="btn-submit">Process Payment & Place Order</button>
+                            </form>
+                        </div>
+
+                        <!-- Review Items -->
+                        <div class="glass-card" style="padding: 25px; height: fit-content;">
+                            <h3>Order Review</h3>
+                            <div class="bill-divider" style="border-color: var(--surface-border);"></div>
+                            <div id="checkout-items-review" style="display: flex; flex-direction: column; gap: 10px;">
+                                <!-- Filled by JS -->
+                            </div>
+                            <div class="bill-divider" style="border-color: var(--surface-border);"></div>
+                            <div class="summary-row total" style="border: none; padding: 0;">
+                                <span>Grand Total</span>
+                                <span id="checkout-total-price">₹0.00</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Sub View: Order History -->
+                <div id="history-view" class="sub-view">
+                    <div class="orders-container" id="orders-list-container">
+                        <!-- Filled by JS -->
+                    </div>
+                </div>
+
+                <!-- Sub View: Digital Bill / Receipt popup modal -->
+                <div id="bill-view" class="sub-view">
+                    <div class="bill-paper" id="bill-paper-content">
+                        <!-- Rendered bill -->
+                    </div>
+                    <div style="text-align: center; margin-top: 20px;">
+                        <button class="card-btn" style="width: auto; padding: 12px 30px;" onclick="switchSubView('history-view', document.querySelectorAll('.nav-item')[2])">Back to Order History</button>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- Alert Toast -->
+    <div id="toast-msg" class="toast"></div>
+
+    <script>
+        const API_URL = "http://localhost:8080/api";
+        let localMenu = [];
+        let localCart = { items: [], totalPrice: 0.0 };
+        let activePayMethod = "UPI";
+        let activeUser = null;
+
+        // Start checking session on load
+        window.addEventListener("DOMContentLoaded", () => {
+            checkAuthStatus();
+        });
+
+        function showToast(message, isError = false) {
+            const toast = document.getElementById("toast-msg");
+            toast.innerText = message;
+            toast.style.borderColor = isError ? "var(--nonveg-color)" : "var(--veg-color)";
+            toast.style.display = "block";
+            setTimeout(() => {
+                toast.style.display = "none";
+            }, 3500);
+        }
+
+        function switchAuthTab(tab) {
+            document.querySelectorAll(".auth-tab-btn").forEach(btn => btn.classList.remove("active"));
+            document.getElementById("login-form").style.display = tab === "login" ? "block" : "none";
+            document.getElementById("register-form").style.display = tab === "register" ? "block" : "none";
+            event.target.classList.add("active");
+            document.getElementById("auth-msg").innerText = "";
+        }
+
+        // Check user session
+        async function checkAuthStatus() {
+            try {
+                const res = await fetch(`${API_URL}/auth/status`);
+                const data = await res.json();
+                if (data.authenticated) {
+                    onLoginSuccess(data);
+                } else {
+                    showSection("auth-section");
+                }
+            } catch (err) {
+                console.error("Error checking auth status", err);
+            }
+        }
+
+        function showSection(sectionId) {
+            document.querySelectorAll(".page-section").forEach(s => s.classList.remove("active"));
+            document.getElementById(sectionId).classList.add("active");
+        }
+
+        function onLoginSuccess(user) {
+            activeUser = user;
+            document.getElementById("sidebar-user-name").innerText = user.name;
+            document.getElementById("sidebar-user-phone").innerText = `📞 ${user.phone}`;
+            showSection("dashboard-section");
+            fetchMenu();
+            fetchCart();
+            switchSubView('menu-view', document.querySelectorAll('.nav-item')[0]);
+        }
+
+        async function submitLogin(e) {
+            e.preventDefault();
+            const username = document.getElementById("login-username").value;
+            const password = document.getElementById("login-password").value;
+            const msgDiv = document.getElementById("auth-msg");
+
+            try {
+                const res = await fetch(`${API_URL}/auth/login`, {
+                    method: "POST",
+                    body: JSON.stringify({ username, password })
+                });
+                const data = await res.json();
+                if (data.success) {
+                    msgDiv.className = "auth-message";
+                    msgDiv.innerText = "Login Successful!";
+                    // Fetch auth status again
+                    setTimeout(() => {
+                        checkAuthStatus();
+                        document.getElementById("login-form").reset();
+                    }, 500);
+                } else {
+                    msgDiv.className = "auth-message error";
+                    msgDiv.innerText = data.message;
+                }
+            } catch (err) {
+                msgDiv.className = "auth-message error";
+                msgDiv.innerText = "Connection lost to Java server.";
+            }
+        }
+
+        async function submitRegister(e) {
+            e.preventDefault();
+            const name = document.getElementById("reg-name").value;
+            const phone = document.getElementById("reg-phone").value;
+            const username = document.getElementById("reg-username").value;
+            const password = document.getElementById("reg-password").value;
+            const msgDiv = document.getElementById("auth-msg");
+
+            try {
+                const res = await fetch(`${API_URL}/auth/register`, {
+                    method: "POST",
+                    body: JSON.stringify({ name, phone, username, password })
+                });
+                const data = await res.json();
+                if (data.success) {
+                    msgDiv.className = "auth-message";
+                    msgDiv.innerText = data.message;
+                    setTimeout(() => {
+                        switchAuthTab("login");
+                        document.querySelectorAll(".auth-tab-btn")[0].click();
+                        document.getElementById("register-form").reset();
+                    }, 1500);
+                } else {
+                    msgDiv.className = "auth-message error";
+                    msgDiv.innerText = data.message;
+                }
+            } catch (err) {
+                msgDiv.className = "auth-message error";
+                msgDiv.innerText = "Error: Could not connect to Java server.";
+            }
+        }
+
+        async function logout() {
+            try {
+                await fetch(`${API_URL}/auth/logout`, { method: "POST" });
+                activeUser = null;
+                showSection("auth-section");
+            } catch (err) {
+                console.error("Logout error", err);
+            }
+        }
+
+        // Sub View Routing
+        function switchSubView(viewId, navEl) {
+            document.querySelectorAll(".sub-view").forEach(v => v.classList.remove("active"));
+            document.getElementById(viewId).classList.add("active");
+
+            document.querySelectorAll(".nav-item").forEach(item => item.classList.remove("active"));
+            if (navEl) navEl.classList.add("active");
+
+            // Update header title
+            const titles = {
+                'menu-view': 'Food Menu',
+                'cart-view': 'Your Shopping Cart',
+                'checkout-view': 'Payment Checkout',
+                'history-view': 'Your Orders',
+                'bill-view': 'Invoice Bill Details'
+            };
+            document.getElementById("view-title").innerText = titles[viewId] || 'Dashboard';
+
+            if (viewId === 'menu-view') fetchMenu();
+            if (viewId === 'cart-view') fetchCart();
+            if (viewId === 'history-view') fetchOrders();
+        }
+
+        // Menu View Functions
+        async function fetchMenu() {
+            try {
+                const res = await fetch(`${API_URL}/menu`);
+                const data = await res.json();
+                localMenu = data.menu;
+                renderMenu(localMenu);
+            } catch (err) {
+                console.error("Error fetching menu", err);
+            }
+        }
+
+        function renderMenu(items) {
+            const container = document.getElementById("menu-container");
+            container.innerHTML = "";
+            
+            if (items.length === 0) {
+                container.innerHTML = "<p>No items found.</p>";
+                return;
+            }
+
+            items.forEach(item => {
+                const card = document.createElement("div");
+                card.className = `menu-card glass-card ${item.isVeg ? 'veg' : 'nonveg'}`;
+                card.innerHTML = `
+                    <div class="card-tag">${item.category}</div>
+                    <h3 class="card-title">${item.name}</h3>
+                    <p style="font-size: 0.8rem; color: var(--text-muted);">${item.isVeg ? 'Fresh green farm vegetarian dish.' : 'Fresh meat/poultry preparation.'}</p>
+                    <div class="card-price">₹${item.price.toFixed(2)}</div>
+                    <button class="card-btn" onclick="addToCart(${item.id})">Add to Cart</button>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        function filterMenu(type, btn) {
+            document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+            btn.classList.add("active");
+
+            if (type === 'all') {
+                renderMenu(localMenu);
+            } else if (type === 'veg') {
+                renderMenu(localMenu.filter(i => i.isVeg));
+            } else if (type === 'nonveg') {
+                renderMenu(localMenu.filter(i => !i.isVeg));
+            }
+        }
+
+        // Cart Functions
+        async function fetchCart() {
+            try {
+                const res = await fetch(`${API_URL}/cart`);
+                const data = await res.json();
+                localCart = data;
+                renderCart();
+            } catch (err) {
+                console.error("Error fetching cart", err);
+            }
+        }
+
+        function renderCart() {
+            // Update cart badges
+            const count = localCart.items.reduce((acc, curr) => acc + curr.quantity, 0);
+            document.getElementById("cart-count-badge").innerText = count;
+
+            // Render on page
+            const container = document.getElementById("cart-items-container");
+            container.innerHTML = "";
+
+            if (localCart.items.length === 0) {
+                container.innerHTML = `
+                    <div class="glass-card" style="padding: 40px; text-align: center; width: 100%;">
+                        <p style="color: var(--text-muted); font-size: 1.1rem; margin-bottom: 20px;">Your cart is empty.</p>
+                        <button class="card-btn" style="width: auto; padding: 10px 25px;" onclick="switchSubView('menu-view', document.querySelectorAll('.nav-item')[0])">Browse Menu</button>
+                    </div>
+                `;
+                document.getElementById("summary-subtotal").innerText = "₹0.00";
+                document.getElementById("summary-total").innerText = "₹0.00";
+                return;
+            }
+
+            localCart.items.forEach(ci => {
+                const card = document.createElement("div");
+                card.className = "cart-card glass-card";
+                card.innerHTML = `
+                    <div class="cart-item-info">
+                        <span class="cart-item-name">${ci.foodItem.name}</span>
+                        <span class="cart-item-cat">${ci.foodItem.category}</span>
+                        <span class="cart-item-price">₹${ci.foodItem.price.toFixed(2)}</span>
+                    </div>
+                    <div class="cart-controls">
+                        <button class="qty-btn" onclick="updateQuantity(${ci.foodItem.id}, ${ci.quantity - 1})">-</button>
+                        <span class="qty-val">${ci.quantity}</span>
+                        <button class="qty-btn" onclick="updateQuantity(${ci.foodItem.id}, ${ci.quantity + 1})">+</button>
+                        <span class="cart-item-subtotal">₹${ci.subtotal.toFixed(2)}</span>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+
+            document.getElementById("summary-subtotal").innerText = `₹${localCart.totalPrice.toFixed(2)}`;
+            document.getElementById("summary-total").innerText = `₹${localCart.totalPrice.toFixed(2)}`;
+        }
+
+        async function addToCart(itemId) {
+            try {
+                const res = await fetch(`${API_URL}/cart/add`, {
+                    method: "POST",
+                    body: JSON.stringify({ itemId: itemId, quantity: 1 })
+                });
+                const data = await res.json();
+                if (data.success) {
+                    showToast("Item added to cart!");
+                    fetchCart();
+                } else {
+                    showToast(data.message, true);
+                }
+            } catch (err) {
+                showToast("Connection failed.", true);
+            }
+        }
+
+        async function updateQuantity(itemId, qty) {
+            try {
+                const res = await fetch(`${API_URL}/cart/update`, {
+                    method: "POST",
+                    body: JSON.stringify({ itemId: itemId, quantity: qty })
+                });
+                const data = await res.json();
+                if (data.success) {
+                    fetchCart();
+                } else {
+                    showToast(data.message, true);
+                }
+            } catch (err) {
+                showToast("Failed to update.", true);
+            }
+        }
+
+        // Checkout & Payment
+        function goToCheckout() {
+            if (localCart.items.length === 0) {
+                showToast("Please add items to your cart first.", true);
+                return;
+            }
+            switchSubView('checkout-view', null);
+            
+            // Render items in review list
+            const container = document.getElementById("checkout-items-review");
+            container.innerHTML = "";
+            localCart.items.forEach(ci => {
+                const div = document.createElement("div");
+                div.className = "summary-row";
+                div.style.padding = "5px 0";
+                div.innerHTML = `
+                    <span>${ci.foodItem.name} (x${ci.quantity})</span>
+                    <span>₹${ci.subtotal.toFixed(2)}</span>
+                `;
+                container.appendChild(div);
+            });
+            document.getElementById("checkout-total-price").innerText = `₹${localCart.totalPrice.toFixed(2)}`;
+
+            // Reset forms
+            document.getElementById("checkout-form").reset();
+            if (activeUser) {
+                document.getElementById("cc-mock-holder").innerText = activeUser.name;
+            }
+            setPayMethod("UPI");
+        }
+
+        function setPayMethod(method) {
+            activePayMethod = method;
+            document.getElementById("tab-upi").className = `pay-tab ${method === 'UPI' ? 'active' : ''}`;
+            document.getElementById("tab-card").className = `pay-tab ${method === 'Card' ? 'active' : ''}`;
+
+            document.getElementById("upi-details").style.display = method === 'UPI' ? 'block' : 'none';
+            document.getElementById("upi-id").required = method === 'UPI';
+
+            document.getElementById("card-details").style.display = method === 'Card' ? 'block' : 'none';
+            document.getElementById("card-number").required = method === 'Card';
+            document.getElementById("card-expiry").required = method === 'Card';
+            document.getElementById("card-cvv").required = method === 'Card';
+        }
+
+        function updateCCMock() {
+            const num = document.getElementById("card-number").value;
+            const expiry = document.getElementById("card-expiry").value;
+
+            // Format card number: insert spaces
+            let formatted = num.replace(/\D/g, '');
+            if (formatted.length > 0) {
+                formatted = formatted.match(/.{1,4}/g).join(' ');
+            }
+            document.getElementById("cc-mock-number").innerText = formatted || "•••• •••• •••• ••••";
+            document.getElementById("cc-mock-expiry").innerText = expiry || "MM/YY";
+        }
+
+        async function submitOrder(e) {
+            e.preventDefault();
+            
+            const payload = {
+                paymentMethod: activePayMethod
+            };
+
+            if (activePayMethod === 'UPI') {
+                payload.upiId = document.getElementById("upi-id").value;
+            } else {
+                payload.cardNumber = document.getElementById("card-number").value;
+                payload.expiryDate = document.getElementById("card-expiry").value;
+                payload.cvv = document.getElementById("card-cvv").value;
+            }
+
+            try {
+                showToast("Processing payment...");
+                const res = await fetch(`${API_URL}/checkout`, {
+                    method: "POST",
+                    body: JSON.stringify(payload)
+                });
+                const data = await res.json();
+                
+                if (data.success) {
+                    showToast("Order placed successfully!");
+                    renderInvoice(data.order);
+                    fetchCart(); // Reset cart indicator
+                    switchSubView('bill-view', null);
+                } else {
+                    showToast(data.message || "Payment Failed", true);
+                }
+            } catch (err) {
+                showToast("Transaction connection failure.", true);
+            }
+        }
+
+        function renderInvoice(order) {
+            const container = document.getElementById("bill-paper-content");
+            
+            let itemsHtml = "";
+            order.items.forEach(ci => {
+                const sub = ci.quantity * ci.foodItem.price;
+                itemsHtml += `
+                    <div class="bill-row">
+                        <span>${ci.foodItem.name.padEnd(20).substring(0, 20)} x${ci.quantity}</span>
+                        <span>₹${sub.toFixed(2)}</span>
+                    </div>
+                `;
+            });
+
+            container.innerHTML = `
+                <div class="bill-title">DELICIOUS BITES INVOICE</div>
+                <div class="bill-row">
+                    <span>Order ID:</span>
+                    <span>#${String(order.orderId).padStart(5, '0')}</span>
+                </div>
+                <div class="bill-row">
+                    <span>Customer:</span>
+                    <span>${activeUser ? activeUser.name : 'Customer'}</span>
+                </div>
+                <div class="bill-row">
+                    <span>Phone:</span>
+                    <span>${activeUser ? activeUser.phone : ''}</span>
+                </div>
+                <div class="bill-divider"></div>
+                ${itemsHtml}
+                <div class="bill-divider"></div>
+                <div class="bill-row" style="font-weight: bold;">
+                    <span>GRAND TOTAL</span>
+                    <span>₹${order.totalAmount.toFixed(2)}</span>
+                </div>
+                <div class="bill-divider"></div>
+                <div style="font-size: 0.8rem; line-height: 1.4;">
+                    <div class="bill-row"><span>Payment Method:</span><span>${order.paymentMethod}</span></div>
+                    <div class="bill-row"><span>Reference ID:</span><span>${order.paymentId}</span></div>
+                    <div class="bill-row"><span>Payment Status:</span><span>${order.paymentStatus}</span></div>
+                    <div class="bill-row"><span>Order Status:</span><span>${order.status}</span></div>
+                </div>
+                <div class="bill-footer">
+                    *** Thank You For Ordering! ***
+                </div>
+            `;
+        }
+
+        // Order Status & History
+        async function fetchOrders() {
+            try {
+                const res = await fetch(`${API_URL}/orders`);
+                const data = await res.json();
+                renderOrderHistory(data.orders);
+            } catch (err) {
+                console.error("Error fetching orders", err);
+            }
+        }
+
+        function renderOrderHistory(orders) {
+            const container = document.getElementById("orders-list-container");
+            container.innerHTML = "";
+
+            if (orders.length === 0) {
+                container.innerHTML = `
+                    <div class="glass-card" style="padding: 40px; text-align: center; width: 100%;">
+                        <p style="color: var(--text-muted); font-size: 1.1rem;">You have no order history.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            // Reverse history to show newest first
+            const reversed = [...orders].reverse();
+
+            reversed.forEach(order => {
+                const card = document.createElement("div");
+                card.className = "order-card glass-card";
+
+                // Map status to steps: PLACED, PREPARING, OUT_FOR_DELIVERY, DELIVERED
+                let step = 1;
+                let badgeClass = "badge-placed";
+                if (order.status === "PREPARING") { step = 2; badgeClass = "badge-preparing"; }
+                if (order.status === "OUT_FOR_DELIVERY") { step = 3; badgeClass = "badge-delivery"; }
+                if (order.status === "DELIVERED") { step = 4; badgeClass = "badge-delivered"; }
+
+                const stepWidth = ((step - 1) / 3) * 90;
+
+                card.innerHTML = `
+                    <div class="order-header">
+                        <div>
+                            <span class="order-title">Order #${String(order.orderId).padStart(5, '0')}</span>
+                            <div style="font-size: 0.8rem; color: var(--text-muted); margin-top: 4px;">Total Amount: ₹${order.totalAmount.toFixed(2)} | Method: ${order.paymentMethod}</div>
+                        </div>
+                        <span class="order-badge ${badgeClass}">${order.status.replace(/_/g, ' ')}</span>
+                    </div>
+
+                    <!-- Tracker UI -->
+                    <div class="tracker-steps">
+                        <div class="tracker-progress-line" style="width: ${stepWidth}%"></div>
+                        <div class="step-node ${step >= 1 ? 'completed' : ''} ${step === 1 ? 'active' : ''}">
+                            <div class="step-circle">1</div>
+                            <span class="step-label">Placed</span>
+                        </div>
+                        <div class="step-node ${step >= 2 ? 'completed' : ''} ${step === 2 ? 'active' : ''}">
+                            <div class="step-circle">2</div>
+                            <span class="step-label">Preparing</span>
+                        </div>
+                        <div class="step-node ${step >= 3 ? 'completed' : ''} ${step === 3 ? 'active' : ''}">
+                            <div class="step-circle">3</div>
+                            <span class="step-label">On Way</span>
+                        </div>
+                        <div class="step-node ${step >= 4 ? 'completed' : ''} ${step === 4 ? 'active' : ''}">
+                            <div class="step-circle">4</div>
+                            <span class="step-label">Delivered</span>
+                        </div>
+                    </div>
+
+                    <div style="display: flex; justify-content: flex-end;">
+                        <button class="card-btn" style="width: auto; padding: 8px 20px;" onclick="viewInvoiceDetails(${order.orderId})">View Receipt</button>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        async function viewInvoiceDetails(orderId) {
+            try {
+                // Find order in local cache/history or refetch
+                const res = await fetch(`${API_URL}/orders`);
+                const data = await res.json();
+                const match = data.orders.find(o => o.orderId === orderId);
+                if (match) {
+                    renderInvoice(match);
+                    switchSubView('bill-view', null);
+                } else {
+                    showToast("Order not found.", true);
+                }
+            } catch (err) {
+                showToast("Could not load receipt.", true);
+            }
+        }
+    </script>
+</body>
+</html>

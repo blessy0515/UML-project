@@ -1,0 +1,133 @@
+@startuml ClassDiagram
+skinparam classAttributeIconSize 0
+skinparam monochrome false
+skinparam packageStyle folder
+skinparam shadowing true
+
+package "Online Food Ordering System" {
+
+    abstract class FoodItem {
+        - id : int
+        - name : String
+        - price : double
+        + FoodItem(id: int, name: String, price: double)
+        + getId() : int
+        + setId(id: int) : void
+        + getName() : String
+        + setName(name: String) : void
+        + getPrice() : double
+        + setPrice(price: double) : void
+        + {abstract} getCategorySymbol() : String
+        + getDetails() : String
+    }
+
+    class VegFoodItem {
+        + VegFoodItem(id: int, name: String, price: double)
+        + getCategorySymbol() : String
+        + getDetails() : String
+    }
+
+    class NonVegFoodItem {
+        + NonVegFoodItem(id: int, name: String, price: double)
+        + getCategorySymbol() : String
+        + getDetails() : String
+    }
+
+    class Customer {
+        - username : String
+        - password : String
+        - name : String
+        - phoneNumber : String
+        + Customer(username: String, password: String, name: String, phoneNumber: String)
+        + getUsername() : String
+        + setUsername(username: String) : void
+        + getName() : String
+        + setName(name: String) : void
+        + getPhoneNumber() : String
+        + setPhoneNumber(phoneNumber: String) : void
+        + checkPassword(inputPassword: String) : boolean
+    }
+
+    class CartItem {
+        - quantity : int
+        + CartItem(foodItem: FoodItem, quantity: int)
+        + getFoodItem() : FoodItem
+        + setFoodItem(foodItem: FoodItem) : void
+        + getQuantity() : int
+        + setQuantity(quantity: int) : void
+        + getSubtotal() : double
+        + toString() : String
+    }
+
+    class Cart {
+        - items : ArrayList<CartItem>
+        + Cart()
+        + addItem(foodItem: FoodItem, quantity: int) : void
+        + removeItem(foodItemId: int) : boolean
+        + updateQuantity(foodItemId: int, quantity: int) : boolean
+        + getTotalPrice() : double
+        + clear() : void
+        + isEmpty() : boolean
+        + getItems() : ArrayList<CartItem>
+        + displayCart() : void
+    }
+
+    abstract class Payment {
+        - amount : double
+        - paymentId : String
+        - status : String
+        + Payment(amount: double, paymentId: String)
+        + getAmount() : double
+        + setAmount(amount: double) : void
+        + getPaymentId() : String
+        + setPaymentId(paymentId: String) : void
+        + getStatus() : String
+        + setStatus(status: String) : void
+        + {abstract} processPayment() : boolean
+    }
+
+    class CardPayment {
+        - cardNumber : String
+        - expiryDate : String
+        + CardPayment(amount: double, paymentId: String, cardNumber: String, expiryDate: String)
+        + processPayment() : boolean
+    }
+
+    class UPIPayment {
+        - upiId : String
+        + UPIPayment(amount: double, paymentId: String, upiId: String)
+        + processPayment() : boolean
+    }
+
+    class Order {
+        - orderId : int
+        - totalAmount : double
+        - status : String
+        + Order(orderId: int, customer: Customer, cartItems: ArrayList<CartItem>, totalAmount: double, payment: Payment)
+        + getOrderId() : int
+        + getCustomer() : Customer
+        + getItems() : ArrayList<CartItem>
+        + getTotalAmount() : double
+        + getPayment() : Payment
+        + setPayment(payment: Payment) : void
+        + getStatus() : String
+        + setStatus(status: String) : void
+        + generateBill() : void
+    }
+}
+
+' Relationships & Associations
+FoodItem <|-- VegFoodItem : Inheritance
+FoodItem <|-- NonVegFoodItem : Inheritance
+
+CartItem "1" o-- "1" FoodItem : Aggregation (holds reference to FoodItem)
+Cart "1" *-- "*" CartItem : Composition (Cart owns CartItems)
+
+Payment <|-- CardPayment : Inheritance
+Payment <|-- UPIPayment : Inheritance
+
+Order "1" --> "1" Customer : Association
+Order "1" *-- "*" CartItem : Composition (Snapshot of items)
+Order "1" --> "1" Payment : Association (Payment link)
+
+@enduml

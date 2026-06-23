@@ -1,0 +1,183 @@
+==========================================
+      WELCOME TO DELICIOUS BITES!         
+==========================================
+
+--- Authentication Menu ---
+1. Customer Login
+2. Customer Register
+3. Exit System
+Enter your choice: 1
+
+--- Customer Login ---
+Enter Username: john
+Enter Password: password123
+Login Successful! Welcome back, John Doe.
+
+--- Welcome, John Doe ---
+1. View Food Menu
+2. Add Food Item to Cart
+3. View Cart
+4. Update/Remove Item in Cart
+5. Place Order
+6. View Order Status & Bill History
+7. Logout
+Enter your choice: 1
+
+========== FOOD MENU ==========
+🟢 Veg [ID: 001] Margherita Pizza     - $8.99 (Vegetarian)
+🟢 Veg [ID: 002] Paneer Butter Masala - $9.49 (Vegetarian)
+🟢 Veg [ID: 003] Veg Spring Rolls     - $4.99 (Vegetarian)
+🟢 Veg [ID: 004] Garlic Bread         - $3.49 (Vegetarian)
+🔴 Non-Veg [ID: 005] Chicken Tikka Masala - $11.99 (Non-Vegetarian)
+🔴 Non-Veg [ID: 006] Pepperoni Pizza      - $10.99 (Non-Vegetarian)
+🔴 Non-Veg [ID: 007] Beef Burger          - $7.99 (Non-Vegetarian)
+🔴 Non-Veg [ID: 008] Butter Chicken       - $12.49 (Non-Vegetarian)
+===============================
+
+--- Welcome, John Doe ---
+1. View Food Menu
+2. Add Food Item to Cart
+3. View Cart
+4. Update/Remove Item in Cart
+5. Place Order
+6. View Order Status & Bill History
+7. Logout
+Enter your choice: 2
+
+========== FOOD MENU ==========
+🟢 Veg [ID: 001] Margherita Pizza     - $8.99 (Vegetarian)
+...
+===============================
+Enter Food Item ID to add: 1
+Enter Quantity: 2
+2 x Margherita Pizza added to cart.
+
+--- Welcome, John Doe ---
+1. View Food Menu
+2. Add Food Item to Cart
+3. View Cart
+4. Update/Remove Item in Cart
+5. Place Order
+6. View Order Status & Bill History
+7. Logout
+Enter your choice: 2
+
+========== FOOD MENU ==========
+...
+===============================
+Enter Food Item ID to add: 5
+Enter Quantity: 1
+1 x Chicken Tikka Masala added to cart.
+
+--- Welcome, John Doe ---
+...
+Enter your choice: 3
+
+--- Your Shopping Cart ---
+Margherita Pizza          x2   $8.99     (Subtotal: $17.98)
+Chicken Tikka Masala      x1   $11.99    (Subtotal: $11.99)
+Total Amount: $29.97
+--------------------------
+
+--- Welcome, John Doe ---
+...
+Enter your choice: 5
+
+--- Order Checkout ---
+--- Your Shopping Cart ---
+Margherita Pizza          x2   $8.99     (Subtotal: $17.98)
+Chicken Tikka Masala      x1   $11.99    (Subtotal: $11.99)
+Total Amount: $29.97
+--------------------------
+Select Payment Method:
+1. UPI Payment
+2. Debit/Credit Card Payment
+Choose payment option: 1
+Enter UPI ID (e.g., name@okaxis): john@okaxis
+Processing UPI Payment of $29.97...
+UPI Payment Successful! Transaction Reference: FFBE7153
+
+Order placed successfully!
+
+==========================================
+            DELICIOUS BITES INVOICE       
+==========================================
+Order ID:   #01001
+Customer:   John Doe
+Phone:      9876543210
+------------------------------------------
+Item Name            Qty   Price    Subtotal
+------------------------------------------
+Margherita Pizza     2     $8.99    $17.98  
+Chicken Tikka Masala 1     $11.99   $11.99  
+------------------------------------------
+Total Amount:                         $29.97
+==========================================
+Payment Details:
+  Method:       UPI
+  Reference ID: FFBE7153
+  Payment Status: COMPLETED
+  Order Status:   PLACED
+==========================================
+        Thank you for ordering with us!   
+==========================================
+
+
+--- Welcome, John Doe ---
+...
+Enter your choice: 6
+
+--- Your Order History ---
+Order ID   Total Amount Pay Status Order Status
+--------------------------------------------------
+#1001      $29.97       COMPLETED  PREPARING   
+--------------------------------------------------
+Enter Order ID to view full invoice/bill (or 0 to return): 1001
+
+==========================================
+            DELICIOUS BITES INVOICE       
+==========================================
+Order ID:   #01001
+Customer:   John Doe
+Phone:      9876543210
+------------------------------------------
+Item Name            Qty   Price    Subtotal
+------------------------------------------
+Margherita Pizza     2     $8.99    $17.98  
+Chicken Tikka Masala 1     $11.99   $11.99  
+------------------------------------------
+Total Amount:                         $29.97
+==========================================
+Payment Details:
+  Method:       UPI
+  Reference ID: FFBE7153
+  Payment Status: COMPLETED
+  Order Status:   PREPARING
+==========================================
+        Thank you for ordering with us!   
+==========================================
+
+
+--- Welcome, John Doe ---
+...
+Enter your choice: 6
+
+--- Your Order History ---
+Order ID   Total Amount Pay Status Order Status
+--------------------------------------------------
+#1001      $29.97       COMPLETED  OUT_FOR_DELIVERY
+--------------------------------------------------
+Enter Order ID to view full invoice/bill (or 0 to return): 0
+
+--- Welcome, John Doe ---
+...
+Enter your choice: 7
+Logging out from John Doe...
+
+--- Authentication Menu ---
+1. Customer Login
+2. Customer Register
+3. Exit System
+Enter your choice: 3
+
+Thank you for using Delicious Bites. Goodbye!

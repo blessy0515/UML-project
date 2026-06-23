@@ -1,0 +1,53 @@
+@startuml SequenceDiagram
+autonumber
+skinparam monochrome false
+skinparam shadowing true
+
+actor "Customer" as cust
+participant "Main" as main
+participant "currentCart: Cart" as cart
+participant "payment: Payment" as pay
+participant "newOrder: Order" as ord
+
+cust -> main : select "Place Order" (Option 5)
+activate main
+
+main -> cart : getTotalPrice()
+activate cart
+cart --> main : return totalAmount
+deactivate cart
+
+main -> cust : prompt payment method & credentials
+cust --> main : enter payment details (e.g. UPI ID)
+
+create pay
+main -> pay : new UPIPayment(amount, transactionId, upiId)
+
+main -> pay : processPayment()
+activate pay
+note over pay: Validates format\nSets status = "COMPLETED"
+pay --> main : return success (true)
+deactivate pay
+
+alt payment is successful
+    create ord
+    main -> ord : new Order(orderId, customer, items, totalAmount, payment)
+    activate ord
+    ord --> main : return order
+    deactivate ord
+    
+    main -> cart : clear()
+    activate cart
+    deactivate cart
+    
+    main -> ord : generateBill()
+    activate ord
+    ord -> cust : display invoice & payment details
+    deactivate ord
+else payment fails
+    main -> cust : display "Order placement failed"
+end
+
+deactivate main
+
+@enduml

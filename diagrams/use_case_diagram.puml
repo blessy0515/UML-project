@@ -1,0 +1,37 @@
+@startuml UseCaseDiagram
+left to right direction
+skinparam packageStyle rectangle
+skinparam monochrome false
+skinparam shadowing true
+
+actor "Customer" as cust
+actor "Payment System" as paySystem
+
+rectangle "Online Food Ordering System" {
+    usecase "Register Account" as UC_Reg
+    usecase "Login Account" as UC_Login
+    usecase "View Food Menu" as UC_Menu
+    usecase "Add Items to Cart" as UC_AddCart
+    usecase "Update/Remove Cart Items" as UC_UpdateCart
+    usecase "Place Order" as UC_PlaceOrder
+    usecase "Process Payment" as UC_Payment
+    usecase "Generate Bill" as UC_Bill
+    usecase "View Order Status" as UC_Status
+}
+
+cust --> UC_Reg
+cust --> UC_Login
+cust --> UC_Menu
+cust --> UC_AddCart
+cust --> UC_UpdateCart
+cust --> UC_PlaceOrder
+cust --> UC_Status
+
+' Relations inside System
+UC_PlaceOrder ..> UC_Payment : <<include>>
+UC_PlaceOrder ..> UC_Bill : <<include>>
+
+UC_Payment --> paySystem
+
+@enduml
+```
